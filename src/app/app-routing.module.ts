@@ -3,6 +3,9 @@ import { Routes } from '@angular/router'
 import { NativeScriptRouterModule } from '@nativescript/angular'
 
 const routes: Routes = [
+  { path: "compartir", loadChildren: () => import("./compartir/compartir.module").then((m) => m.CompartirModule) },
+  { path: "mapa", loadChildren: () => import("./mapa/mapa.module").then((m) => m.MapaModule) },
+  { path: "notificaciones", loadChildren: () => import("./notificaciones/notificaciones.module").then((m) => m.NotificacionesModule) },
   { path: "explorar", loadChildren: () => import("./explorar/explorar.module").then((m) => m.ExplorarModule) },
   { path: "favoritos", loadChildren: () => import("./favoritos/favoritos.module").then((m) => m.FavoritosModule) },
   { path: "usuario", loadChildren: () => import("./usuario/usuario.module").then((m) => m.UsuarioModule) },

@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store'
-import { Destino } from '../destinos/destinos.service'
+import type { Destino } from '../destinos/destinos.service'
 
 export const agregarFavorito = createAction('[Explorar] Agregar favorito', props<{ destino: Destino }>())
 export const quitarFavorito = createAction('[Favoritos] Quitar favorito', props<{ id: number }>())

@@ -50,5 +50,11 @@
       <key>UIApplicationSupportsMultipleScenes</key>
       <false/>
     </dict>
+	<key>NSCameraUsageDescription</key>
+	<string>La camara se usa para tomar fotos que puedes compartir.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Se usa para guardar y compartir tus fotos.</string>
+	<key>TNSGoogleMapsAPIKey</key>
+	<string>TU_API_KEY_DE_GOOGLE_MAPS</string>
 </dict>
 </plist>

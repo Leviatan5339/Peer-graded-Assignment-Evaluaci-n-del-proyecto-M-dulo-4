@@ -1,0 +1,21 @@
+<ActionBar>
+  <GridLayout columns="50, *">
+    <Label col="0" text="&#9776;" class="action-bar-title" fontSize="24" (tap)="onDrawerButtonTap()"></Label>
+    <Label col="1" text="Compartir" class="action-bar-title"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="m-x-12 m-t-12">
+    <Label text="Compartir texto" class="destino-nombre"></Label>
+    <Button text="Compartir texto" (tap)="compartirTexto()"></Button>
+
+    <Label text="Compartir imagen" class="destino-nombre m-t-12"></Label>
+    <Button text="Compartir logo de la app" (tap)="compartirLogo()"></Button>
+
+    <Label text="Camara" class="destino-nombre m-t-12"></Label>
+    <Button text="Tomar foto" (tap)="tomarFoto()"></Button>
+    <Image *ngIf="foto" [src]="foto" height="240" stretch="aspectFit" class="m-t-12"></Image>
+    <Button text="Compartir foto" [isEnabled]="!!foto" (tap)="compartirFoto()"></Button>
+  </StackLayout>
+</ScrollView>

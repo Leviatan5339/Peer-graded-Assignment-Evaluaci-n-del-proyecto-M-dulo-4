@@ -1,5 +1,5 @@
 import { createReducer, on } from '@ngrx/store'
-import { Destino } from '../destinos/destinos.service'
+import type { Destino } from '../destinos/destinos.service'
 import { agregarFavorito, leerAhora, limpiarLeidos, quitarFavorito } from './destinos.actions'
 
 export interface EstadoDestinos {

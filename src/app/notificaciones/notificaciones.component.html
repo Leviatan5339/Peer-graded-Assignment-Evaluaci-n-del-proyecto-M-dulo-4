@@ -1,0 +1,18 @@
+<ActionBar>
+  <GridLayout columns="50, *">
+    <Label col="0" text="&#9776;" class="action-bar-title" fontSize="24" (tap)="onDrawerButtonTap()"></Label>
+    <Label col="1" text="Notificaciones" class="action-bar-title"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="m-x-12 m-t-12">
+    <Label text="Token de Firebase (FCM) de este dispositivo" class="destino-desc"></Label>
+    <Label [text]="servicio.token" textWrap="true" class="destino-nombre" fontSize="12"></Label>
+    <Label text="Copia el token en Firebase Console > Messaging > Enviar mensaje de prueba. Con la app abierta aparece un Toast." textWrap="true" class="destino-desc m-t-12"></Label>
+    <Button text="Simular notificacion" (tap)="simular()"></Button>
+
+    <Label text="Notificaciones recibidas" class="destino-nombre m-t-12"></Label>
+    <Label *ngFor="let m of servicio.mensajes" [text]="m" textWrap="true" class="destino-desc"></Label>
+  </StackLayout>
+</ScrollView>

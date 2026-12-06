@@ -1,26 +1,27 @@
-# Mis Destinos - NativeScript Modulo 3
+# Mis Destinos - NativeScript Modulo 4
 
-Continuacion de los modulos 1 y 2 (plantilla `@nativescript/template-drawer-navigation-ng`).
+Continuacion de los modulos 1 a 3.
 
 ## Que se agrego
-1. **API Express** (`servidor/server.js`): `GET /api/destinos?q=texto` filtra por querystring.
-2. **Listado con formulario de busqueda** (`src/app/explorar`): caja de texto + boton Buscar, resultados filtrados por la API.
-3. **Variable de configuracion de la URL de ngrok**: `src/app/config.ts` (`CONFIG.apiUrl`). Tambien editable en Settings.
-4. **Service de Angular que hace el HTTP** (`src/app/servicios/api-destinos.service.ts`, usa `Http.request` de `@nativescript/core`); los componentes solo lo llaman.
-5. **Settings** (`src/app/settings`): lee el nombre de usuario persistente con `ApplicationSettings` (`ConfiguracionService`).
-6. **Pantalla para editar el usuario** (`src/app/usuario`): guarda con `ApplicationSettings`.
-7. **Icono de favorito** (estrella) en el listado de Explorar.
-8. **Favoritos** listados en la seccion Favoritos (`src/app/favoritos`).
-9. **"Leer ahora"** en Favoritos despacha la action `leerAhora` al store de Redux (NgRx, `src/app/state`).
-10. **Pantalla principal** (`src/app/home`): lista de lo leido, actualizada reactivamente con `store.select(selectLeerAhora)`.
+1. **Firebase Cloud Messaging**: `src/app/notificaciones/notificaciones.service.ts` obtiene el token del dispositivo (se muestra en la pantalla Notificaciones y en consola). Requiere tu propio `google-services.json` en `App_Resources/Android/`.
+2. **Toast** para cada notificacion entrante (`NotificacionesService.recibir`).
+3. **social-share, texto**: `shareText` en `src/app/compartir`.
+4. **social-share, imagen**: `shareImage` con el logo de la app.
+5. **Camera**: `takePicture` del plugin `@nativescript/camera`.
+6. **Foto de la camara compartida** con `shareImage`.
+7. **Google Maps** (`@nativescript/google-maps`) con la API key propia en `AndroidManifest.xml` (`com.google.android.geo.API_KEY`).
+8. **Marker** en el mapa (`map.addMarker`) en `src/app/mapa`.
+9. **Pruebas Jasmine** del reducer de Redux: `src/app/state/destinos.reducer.spec.ts`.
+10. **Karma JUnit reporter**: `karma.conf.js`; al correr las pruebas se genera `test-results/junit.xml`.
 
-## Ejecutar la API
+## Pruebas unitarias
 ```
-cd servidor
-npm install
-node server.js
+npx karma start karma.conf.js --single-run
 ```
-Para exponerla: `ngrok http 3000` y pegar la URL en `src/app/config.ts` (o en Settings dentro de la app).
+
+## Configuracion de llaves propias
+- Firebase: descargar `google-services.json` de tu proyecto en Firebase Console y copiarlo a `App_Resources/Android/`.
+- Google Maps: reemplazar `TU_API_KEY_DE_GOOGLE_MAPS` en `App_Resources/Android/src/main/AndroidManifest.xml`.
 
 ## Ejecutar la app
 ```

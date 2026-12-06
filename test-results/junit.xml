@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<testsuite name="Chrome Headless 158.0.0.0 (Windows 10)" package="" timestamp="2026-12-06T21:35:09" id="0" hostname="MEGATlilCOatl" tests="7" errors="0" failures="0" time="0.004">
+  <properties>
+    <property name="browser.fullName" value="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"/>
+  </properties>
+  <testcase name="destinosReducer devuelve el estado inicial con una action desconocida" time="0.002" classname="destinosReducer"/>
+  <testcase name="destinosReducer no modifica el estado anterior (inmutabilidad)" time="0.001" classname="destinosReducer"/>
+  <testcase name="destinosReducer agrega un favorito" time="0" classname="destinosReducer"/>
+  <testcase name="destinosReducer quita un favorito por id" time="0" classname="destinosReducer"/>
+  <testcase name="destinosReducer no duplica un favorito que ya existe" time="0.001" classname="destinosReducer"/>
+  <testcase name="destinosReducer leerAhora agrega a la lista de leidos sin repetir" time="0" classname="destinosReducer"/>
+  <testcase name="destinosReducer limpiarLeidos vacia la lista de leidos y conserva los favoritos" time="0" classname="destinosReducer"/>
+  <system-out>
+    <![CDATA[
+]]>
+  </system-out>
+  <system-err/>
+</testsuite>

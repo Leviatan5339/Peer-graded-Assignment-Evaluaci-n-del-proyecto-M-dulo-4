@@ -1,0 +1,10 @@
+<ActionBar>
+  <GridLayout columns="50, *">
+    <Label col="0" text="&#9776;" class="action-bar-title" fontSize="24" (tap)="onDrawerButtonTap()"></Label>
+    <Label col="1" text="Mapa" class="action-bar-title"></Label>
+  </GridLayout>
+</ActionBar>
+
+<GridLayout>
+  <MapView [lat]="latitud" [lng]="longitud" zoom="12" (ready)="onReady($event)"></MapView>
+</GridLayout>
